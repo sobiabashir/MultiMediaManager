@@ -1,0 +1,52 @@
+﻿@model MultiMediaStore.Entities.MediaLeased
+
+@{
+    ViewData["Title"] = "Delete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/css/delete.css" rel="stylesheet" />
+
+<div class="container">
+    <h1>Delete</h1>
+    <h3>Are you sure you want to delete this?</h3>
+    <dl>
+        <dt>Customer Name</dt>
+        <dd>@Html.DisplayFor(model => model.CustomerName)</dd>
+
+        <dt>Customer Contact</dt>
+        <dd>@Html.DisplayFor(model => model.CustomerContact)</dd>
+
+        <dt>Notes</dt>
+        <dd>@Html.DisplayFor(model => model.Notes)</dd>
+
+        <dt>Leased On</dt>
+        <dd>@Html.DisplayFor(model => model.LeasedOn)</dd>
+
+        <dt>Leased Till</dt>
+        <dd>@Html.DisplayFor(model => model.LeasedTill)</dd>
+
+        <dt>Lease For Days</dt>
+        <dd>@Html.DisplayFor(model => model.LeaseForDays)</dd>
+
+        <dt>Lease Rate Per Day Percentage</dt>
+        <dd>@Html.DisplayFor(model => model.LeaseRatePerDayPercentage)</dd>
+
+        <dt>Media Type</dt>
+        <dd>@Html.DisplayFor(model => model.Media.MediaType)</dd>
+
+        <dt>Created On</dt>
+        <dd>@Html.DisplayFor(model => model.CreatedOn)</dd>
+
+        <dt>Updated On</dt>
+        <dd>@Html.DisplayFor(model => model.UpdatedOn)</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <div class="actions">
+            <input type="hidden" asp-for="Id" />
+            <input type="submit" value="Delete" class="btn btn-danger" />
+            <a asp-action="Index" class="back-btn">Back to List</a>
+        </div>
+    </form>
+</div>

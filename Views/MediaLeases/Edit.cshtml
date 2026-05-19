@@ -1,0 +1,69 @@
+﻿@model MultiMediaStore.Entities.MediaLeased
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Edit</h1>
+
+<h4>MediaLeased</h4>
+<hr />
+<br />
+<br />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="input-container">
+                <label asp-for="CustomerName" class="w-40"></label>
+                <input asp-for="CustomerName" class="form-control" />
+                <span asp-validation-for="CustomerName" class="text-danger"></span>
+            </div>
+            <div class="input-container">
+                <label asp-for="CustomerContact" class="w-40"></label>
+                <input asp-for="CustomerContact" class="form-control" />
+                <span asp-validation-for="CustomerContact" class="text-danger"></span>
+            </div>
+            <div class="input-container">
+                <label asp-for="Notes" class="w-40"></label>
+                <input asp-for="Notes" class="form-control" />
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+            <div class="input-container" style="display: none">
+                <label asp-for="LeasedOn" class="w-40"></label>
+                <input type="hidden" asp-for="LeasedOn" class="form-control" />
+                <span asp-validation-for="LeasedOn" class="text-danger"></span>
+            </div>
+            <div class="input-container">
+                <label asp-for="LeaseForDays" class="w-40"></label>
+                <input asp-for="LeaseForDays" class="form-control" />
+                <span asp-validation-for="LeaseForDays" class="text-danger"></span>
+            </div>
+            <div class="input-container">
+                <label asp-for="LeaseRatePerDayPercentage" class="w-40"></label>
+                <input asp-for="LeaseRatePerDayPercentage" class="form-control" />
+                <span asp-validation-for="LeaseRatePerDayPercentage" class="text-danger"></span>
+            </div>
+            <div class="input-container" style="display: none">
+                <label asp-for="Media" class="w-40"></label>
+                <input type="hidden" asp-for="Media" class="form-control" />
+                <input type="hidden" asp-for="MediaId" class="form-control" />
+                <span asp-validation-for="Media" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="Id" />
+            <div class="input-container">
+                <input type="submit" value="Save" class="btn btn-sec" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

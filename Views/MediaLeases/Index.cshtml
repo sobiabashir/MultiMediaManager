@@ -1,0 +1,107 @@
+﻿@model IEnumerable<MultiMediaStore.Entities.MediaLeased>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    string role = string.Empty;
+    if (!string.IsNullOrEmpty(User?.Identity?.Name))
+    {
+        role = User.IsInRole("Admin") ? "Admin" : "Operator";
+    }
+}
+
+<h1>Media Leases</h1>
+<hr />
+<br />
+<br />
+
+<p>
+    <a asp-action="Create" class="btn btn-sec">Create New</a>
+</p>
+<div class="tbl-container">
+    <table class="tbl-container">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.CustomerName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CustomerContact)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Notes)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.LeasedOn)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.LeasedTill)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.LeaseForDays)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.LeaseRatePerDayPercentage)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Media.Name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CreatedOn)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.UpdatedOn)
+                </th>
+                <th>
+                    Actions
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CustomerName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CustomerContact)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Notes)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LeasedOn)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LeasedTill)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LeaseForDays)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LeaseRatePerDayPercentage)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Media.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CreatedOn)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.UpdatedOn)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-default"><i class="fa fa-edit"></i></a>
+                        @* <a asp-action="Details" asp-route-id="@item.Id">Details</a> | *@
+                        @if (!string.IsNullOrEmpty(role) && role == "Admin")
+                        {
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger"><i class="fa fa-trash"></i></a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

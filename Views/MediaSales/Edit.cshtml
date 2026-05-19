@@ -1,0 +1,48 @@
+﻿@model MultiMediaStore.Entities.MediaSold
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Edit</h1>
+
+<h4>MediaSold</h4>
+<hr />
+<br />
+<br />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="input-container">
+                <label asp-for="CustomerName" class="w-40"></label>
+                <input asp-for="CustomerName" class="form-control" />
+                <span asp-validation-for="CustomerName" class="text-danger"></span>
+            </div>
+            <div class="input-container">
+                <label asp-for="UnitSalePrice" class="w-40"></label>
+                <input asp-for="UnitSalePrice" class="form-control" />
+                <span asp-validation-for="UnitSalePrice" class="text-danger"></span>
+            </div>
+            <div class="input-container">
+                <label asp-for="MediaId" class="w-40"></label>
+                <select asp-for="MediaId" class="form-control" asp-items="ViewBag.MediaId"></select>
+                <span asp-validation-for="MediaId" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="Id" />
+            <div class="input-container">
+                <input type="submit" value="Save" class="btn btn-sec" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

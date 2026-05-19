@@ -1,0 +1,98 @@
+﻿@model IEnumerable<MultiMediaStore.Entities.Media>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    string role = string.Empty;
+    if (!string.IsNullOrEmpty(User?.Identity?.Name))
+    {
+        role = User.IsInRole("Admin") ? "Admin" : "Operator";
+    }
+}
+
+<h1>Media List</h1>
+<hr />
+<br />
+
+@if(!string.IsNullOrEmpty(role) && role == "Admin")
+{
+    <br />
+    <p>
+        <a asp-action="Create" class="btn btn-sec">Create New</a>
+    </p>
+}
+
+<div class="tbl-container">
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.MediaImage)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Description)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.MediaType)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.UnitPrice)
+                </th>
+                @if (!string.IsNullOrEmpty(role) && role == "Admin")
+                {
+                    <th>
+                        @Html.DisplayNameFor(model => model.CreatedOn)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.UpdatedOn)
+                    </th>
+
+                    <th>
+                        Actions
+                    </th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <img style="height: 150px" src="/Uploads/@item.MediaImage">
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Description)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MediaType)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.UnitPrice)
+                    </td>
+
+                    @if (!string.IsNullOrEmpty(role) && role == "Admin")
+                    {
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CreatedOn)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.UpdatedOn)
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-default"><i class="fa fa-edit"></i></a>
+                            @* <a asp-action="Details" asp-route-id="@item.Id">Details</a> | *@
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger"><i class="fa fa-trash"></i></a>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
